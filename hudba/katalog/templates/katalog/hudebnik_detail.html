@@ -1,0 +1,27 @@
+{% extends "katalog/base.html" %}
+{% block title %}{{ hudebnik.jmeno }} | Hudební katalog{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'hudebnik_seznam' %}">← Zpět na seznam</a>
+<section class="detail-hero">
+    <div><span class="genre">{{ hudebnik.zanr }}</span><p class="eyebrow">HUDEBNÍK / KAPELA</p><h1>{{ hudebnik.jmeno }}</h1><p class="muted">Od roku {{ hudebnik.rok_zalozeni }}</p></div>
+    <div class="actions">
+        <a class="button secondary" href="{% url 'hudebnik_upravit' hudebnik.pk %}">Upravit</a>
+        <a class="button danger-outline" href="{% url 'hudebnik_smazat' hudebnik.pk %}">Smazat</a>
+    </div>
+</section>
+{% if hudebnik.popis %}<section class="panel"><h2>O hudebníkovi</h2><p class="description">{{ hudebnik.popis|linebreaksbr }}</p></section>{% endif %}
+<section class="panel">
+    <div class="section-heading"><div><p class="eyebrow">DISKOGRAFIE</p><h2>Písně</h2></div><a class="button" href="{% url 'pisen_nova' hudebnik.pk %}">＋ Přidat píseň</a></div>
+    {% if hudebnik.pisne.all %}
+    <ul class="seznam-pk7 song-list">
+        {% for pisen in hudebnik.pisne.all %}
+        <li>
+            <div class="song-info"><strong>{{ pisen.nazev }}</strong><span class="muted">{{ pisen.delka_mmss_k7 }} · {{ pisen.rok_vydani }}</span></div>
+            <div class="song-actions"><a href="{% url 'pisen_upravit' hudebnik.pk pisen.pk %}">Upravit</a><a class="delete-link" href="{% url 'pisen_smazat' hudebnik.pk pisen.pk %}">Smazat</a></div>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}<div class="empty compact"><p>Zatím žádné písně</p><a href="{% url 'pisen_nova' hudebnik.pk %}">Přidat první píseň</a></div>{% endif %}
+</section>
+<div class="stat-line"><span>Celková délka všech písní</span><strong>{{ celkova_delka }} sekund</strong></div>
+{% endblock %}

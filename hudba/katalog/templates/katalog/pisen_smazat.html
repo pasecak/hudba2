@@ -1,0 +1,9 @@
+{% extends "katalog/base.html" %}
+{% block title %}Smazat píseň | Hudební katalog{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'hudebnik_detail' hudebnik.pk %}">← Zpět na hudebníka</a>
+<div class="confirm-card"><div class="warning-icon">!</div><p class="eyebrow">{{ hudebnik.jmeno }}</p><h1>Smazat píseň?</h1>
+<p>Opravdu chceš smazat píseň <strong>{{ pisen.nazev }}</strong>?</p>
+<form method="post">{% csrf_token %}<button class="button danger" type="submit">Ano, smazat</button><a class="button secondary" href="{% url 'hudebnik_detail' hudebnik.pk %}">Zrušit</a></form>
+<p class="muted small"><a href="{% url 'hudebnik_detail' hudebnik.pk %}">Zpět na hudebníka</a></p></div>
+{% endblock %}

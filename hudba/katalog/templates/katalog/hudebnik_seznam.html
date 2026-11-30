@@ -1,0 +1,31 @@
+{% extends "katalog/base.html" %}
+{% block title %}Hudebníci | Hudební katalog{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <div><p class="eyebrow">KATALOG</p><h1>Hudebníci</h1><p class="muted">Přehled hudebníků, kapel a jejich tvorby.</p></div>
+    <a class="button" href="{% url 'hudebnik_novy' %}">＋ Přidat hudebníka</a>
+</div>
+<form method="get" class="filters">
+    <input type="search" name="q" placeholder="Hledat podle jména…" value="{{ q }}">
+    <select name="zanr">
+        <option value="">Všechny žánry</option>
+        {% for polozka in zanry %}<option value="{{ polozka }}" {% if vybrany_zanr == polozka %}selected{% endif %}>{{ polozka }}</option>{% endfor %}
+    </select>
+    <button class="button secondary" type="submit">Filtrovat</button>
+    <a class="clear-link" href="{% url 'hudebnik_seznam' %}">Zrušit filtr</a>
+</form>
+{% if hudebnici %}
+<div class="artist-grid">
+    {% for hudebnik in hudebnici %}
+    <article class="artist-card">
+        <div class="card-top"><span class="genre">{{ hudebnik.zanr }}</span><span class="count">{{ hudebnik.pocet_pisni }} písní</span></div>
+        <h2><a href="{% url 'hudebnik_detail' hudebnik.pk %}">{{ hudebnik.jmeno }}</a></h2>
+        <p class="muted">Působí od roku {{ hudebnik.rok_zalozeni }}</p>
+        <a class="text-link" href="{% url 'hudebnik_detail' hudebnik.pk %}">Zobrazit detail →</a>
+    </article>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty"><div class="empty-icon">♫</div><h2>Zatím tu nejsou žádní hudebníci</h2><p class="muted">Přidej prvního hudebníka do katalogu.</p><a class="button" href="{% url 'hudebnik_novy' %}">Přidat hudebníka</a></div>
+{% endif %}
+{% endblock %}
